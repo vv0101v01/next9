@@ -1,0 +1,70 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "chronos/chrono_geometry_edsl/stochastic"
+
+import {
+  "chronos/chrono_geometry_edsl/algebra",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn convert_stochastic_ricci_drift(ReadOnlyArray[Double], StochasticCalculusGauge, ReadOnlyArray[Double], ReadOnlyArray[(ReadOnlyArray[@algebra.Dual]) -> Array[@algebra.Dual]]) -> Array[Double]
+
+pub fn propagate_sde_flow_jacobian(ReadOnlyArray[Double], ReadOnlyArray[Double], Double, (ReadOnlyArray[@algebra.Dual]) -> Array[@algebra.Dual], (ReadOnlyArray[@algebra.Dual]) -> Array[@algebra.Dual]) -> SdeFlowJacobianState
+
+pub fn ricci_ito_stratonovich_correction(ReadOnlyArray[Double], ReadOnlyArray[(ReadOnlyArray[@algebra.Dual]) -> Array[@algebra.Dual]]) -> Array[Double]
+
+pub fn simulate_rolling_horizon_game(Double, Double, Int32, Double, Double) -> Array[Double]
+
+pub fn solve_rolling_horizon_isaacs_dual(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Int32) -> RollingGameSensitivity
+
+pub fn step_stochastic_ricci_stratonovich(ReadOnlyArray[Double], (ReadOnlyArray[Double]) -> Array[Double], Double, Double, Double) -> Array[Double]
+
+pub fn synthesize_hinf_weighted_filter(@algebra.Matrix, @algebra.Matrix, @algebra.Matrix, @algebra.Matrix, Double, Double, Double, Double, Int32) -> HInfWeightedFilter raise @algebra.AlgebraError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct HInfWeightedFilter {
+  a_aug : @algebra.Matrix
+  b_w : @algebra.Matrix
+  c_meas : @algebra.Matrix
+  l_perf : @algebra.Matrix
+  gamma : Double
+  time_weight_alpha : Double
+  riccati_p : @algebra.Matrix
+  kalman_hinf_gain : @algebra.Matrix
+}
+pub fn HInfWeightedFilter::closed_loop_gain_at(Self, Double) -> Double raise @algebra.AlgebraError
+pub fn HInfWeightedFilter::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RollingGameSensitivity {
+  value : Double
+  dvalue_dtheta : Double
+  optimal_control : Double
+  dcontrol_dtheta : Double
+  worst_disturbance : Double
+  riccati_p0 : Double
+}
+pub fn RollingGameSensitivity::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SdeFlowJacobianState {
+  state : Array[Double]
+  jacobian : @algebra.Matrix
+  det_jacobian : Double
+  liouville_predicted_det : Double
+}
+pub fn SdeFlowJacobianState::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) enum StochasticCalculusGauge {
+  ItoGauge
+  StratonovichGauge
+}
+pub fn StochasticCalculusGauge::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,107 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "chronos/chrono_geometry_edsl"
+
+import {
+  "chronos/chrono_geometry_edsl/algebra",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub let canonical_suite : ReadOnlyArray[ChronoExpr]
+
+pub fn causal_heaviside(Int32) -> Int32
+
+pub fn checkpoint_tree_capacity(Int32, Int32) -> Int32
+
+pub fn diff_scalar((@algebra.Dual) -> @algebra.Dual, Double) -> (Double, Double)
+
+pub fn evaluate_edsl(ChronoExpr) -> Array[TheoremCertificate] raise @algebra.AlgebraError
+
+pub fn exterior_wedge_sign(Int32, Int32) -> Int32
+
+pub fn gauss_legendre_5(Double, Double, (Double) -> Double) -> Double
+
+pub fn gauss_legendre_5_dual(@algebra.Dual, @algebra.Dual, (@algebra.Dual) -> @algebra.Dual) -> @algebra.Dual
+
+pub fn gradient_dual((ReadOnlyArray[@algebra.Dual]) -> @algebra.Dual, ReadOnlyArray[Double]) -> (Double, Array[Double])
+
+pub fn[F : @algebra.ScalarField] hilbert_axpy(Double, ReadOnlyArray[F], ReadOnlyArray[F]) -> Array[F]
+
+pub fn[F : @algebra.ScalarField] hilbert_inner_product(ReadOnlyArray[F], ReadOnlyArray[F]) -> F
+
+pub fn[F : @algebra.ScalarField] hilbert_norm_sq(ReadOnlyArray[F]) -> Double
+
+pub fn hinf_dissipation_margin_int(Int32, Int32, Int32) -> Int32
+
+pub fn ito_stratonovich_roundtrip_int(Int32, Int32, Int32) -> Int32
+
+pub fn jacobian_dual((ReadOnlyArray[@algebra.Dual]) -> Array[@algebra.Dual], ReadOnlyArray[Double]) -> (Array[Double], @algebra.Matrix)
+
+pub fn multitime_jet_dimension(Int32, Int32) -> Int32
+
+pub fn parse_chrono_frame_id(BytesView) -> Int32?
+
+pub fn project_causal_cone(Int32) -> Int32
+
+pub fn render_verification_report(ReadOnlyArray[TheoremCertificate]) -> String
+
+pub fn verified_weighted_energy_int(FixedArray[Int32], FixedArray[Int32]) -> Int32
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ChronoExpr {
+  CotangentPullback(t~ : Double, tau~ : Double, q0~ : Double, p0~ : Double)
+  DelayDifferential(tau~ : Double, x0~ : Double, t_end~ : Double)
+  WeightedSobolev(gamma~ : Double, t_end~ : Double)
+  NonMarkovianMZ(x0~ : Double, omega_sq~ : Double, t_end~ : Double)
+  MultiTimeJet(t0~ : Double, t1~ : Double, eps~ : Double)
+  SpacetimeExterior(t~ : Double, x~ : Double, y~ : Double, z~ : Double)
+  WeightedEnergy(omega0~ : Double, damping~ : Double, rate~ : Double, t~ : Double)
+  TensorRingOp(bond_rank~ : Int32, mode_dim~ : Int32)
+  SpinorSpacetime(rapidity~ : Double, t~ : Double, x~ : Double, y~ : Double, z~ : Double)
+  SdeFlowJacobian(x0~ : Double, y0~ : Double, dt~ : Double)
+  HInfFilter(gamma~ : Double, alpha~ : Double)
+  NeuralDelayHippo(tau~ : Double, h0~ : Double, t_end~ : Double)
+  StochasticRicciItoStrat(noise_amp~ : Double, dt~ : Double)
+  RollingHorizonGame(theta~ : Double, horizon~ : Double)
+  ProperTimeSpectral(lambda~ : Double, tau~ : Double)
+  HybridRevCheckpoint(checkpoints~ : Int32, block_size~ : Int32)
+  CausalPsdProjection(grid_n~ : Int32)
+  ContinuousTauAttention(t_query~ : Double, beta~ : Double)
+  JointProperTimeSysId(true_alpha~ : Double, true_c0~ : Double, true_c1~ : Double)
+  Compose(ChronoExpr, ChronoExpr)
+}
+pub fn ChronoExpr::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TheoremCertificate {
+  item_id : Int32
+  name : String
+  theorem_statement : String
+  primary_metric : Double
+  invariant_residual : Double
+  verified : Bool
+}
+pub fn TheoremCertificate::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+pub using @algebra {type AlgebraError}
+
+pub using @algebra {type Complex}
+
+pub using @algebra {type Dual}
+
+pub using @algebra {type Matrix}
+
+pub using @algebra {type Quaternion}
+
+pub using @algebra {trait ScalarField}
+
+// Traits
+pub(open) trait ChronoSymantics {
+  fn eval_node(ChronoExpr) -> Self raise @algebra.AlgebraError
+  fn combine(Self, Self) -> Self
+}
+pub impl ChronoSymantics for Array[TheoremCertificate]

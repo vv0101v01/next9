@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "chronos/chrono_geometry_edsl/memory"
+
+import {
+  "chronos/chrono_geometry_edsl/algebra",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn build_hippo_legs_matrix(Int32) -> (@algebra.Matrix, Array[Double])
+
+pub fn hayes_critical_hopf_delay(Double, Double) -> (Double, Double)
+
+pub fn neural_delay_memory_forward_dual(ReadOnlyArray[@algebra.Dual], Double, Double, Int32) -> @algebra.Dual
+
+pub fn solve_dde_rk4_hermite(Double, Double, Double, Int32, (Double, Double, Double) -> Double) -> DenseHistory
+
+pub fn solve_non_markovian_direct_volterra(ReadOnlyArray[PronyMemoryMode], Double, Double, Double, Int32) -> Array[Double]
+
+pub fn solve_non_markovian_mz_semigroup(ReadOnlyArray[PronyMemoryMode], Double, Double, Double, Int32) -> (Array[Double], Double, Double)
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct DenseHistory {
+  pre_history_val : Double
+  knots : Array[HermiteKnot]
+}
+pub fn DenseHistory::eval(Self, Double) -> Double
+pub fn DenseHistory::new(Double, Double, Double) -> Self
+pub fn DenseHistory::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HermiteKnot {
+  t : Double
+  x : Double
+  dx : Double
+}
+pub fn HermiteKnot::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PronyMemoryMode {
+  weight : Double
+  rate : Double
+}
+pub fn PronyMemoryMode::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

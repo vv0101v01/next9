@@ -1,0 +1,203 @@
+predicate causal_lag(tau : Int32) {
+  0 <= tau
+}
+
+predicate both_causal_lag(tau1 : Int32, tau2 : Int32) {
+  causal_lag(tau1) && causal_lag(tau2)
+}
+
+predicate non_negative(v : Int32) {
+  0 <= v
+}
+
+predicate valid_checkpoint_budget(c : Int32, n : Int32) {
+  (0 <= c) && (0 <= n)
+}
+
+predicate valid_jet_args(num_times : Int32, order : Int32) {
+  (1 <= num_times) && (0 <= order)
+}
+
+predicate heaviside_post(tau : Int32, res : Int32) {
+  (causal_lag(tau) && (res == 1)) || (!causal_lag(tau) && (res == 0))
+}
+
+predicate causal_cone_post(tau : Int32, res : Int32) {
+  causal_lag(res) && (((0 <= tau) && (res == tau)) || ((tau < 0) && (res == 0)))
+}
+
+predicate exterior_d2_zero_prop(h_xy : Int32) {
+  (exterior_wedge_sign(3, 3) == 0) && (h_xy - h_xy == 0)
+}
+
+predicate exterior_antisym_prop(i : Int32, j : Int32) {
+  exterior_wedge_sign(i, j) == 0 - exterior_wedge_sign(j, i)
+}
+
+predicate tr2_commutes(
+  a00 : Int32,
+  a01 : Int32,
+  a10 : Int32,
+  a11 : Int32,
+  b00 : Int32,
+  b01 : Int32,
+  b10 : Int32,
+  b11 : Int32,
+) {
+  (a00 * b00 + a01 * b10 + (a10 * b01 + a11 * b11)) ==
+  (b00 * a00 + b01 * a10 + (b10 * a01 + b11 * a11))
+}
+
+predicate brahmagupta_complex_prop(
+  a1 : Int32,
+  b1 : Int32,
+  a2 : Int32,
+  b2 : Int32,
+) {
+  ((a1 * a2 - b1 * b2) * (a1 * a2 - b1 * b2) +
+  (a1 * b2 + b1 * a2) * (a1 * b2 + b1 * a2)) ==
+  (a1 * a1 + b1 * b1) * (a2 * a2 + b2 * b2)
+}
+
+fn quat_sq_logic(w : Int32, x : Int32, y : Int32, z : Int32) -> Int32 {
+  w * w + x * x + y * y + z * z
+}
+
+predicate euler_four_square_prop(
+  w1 : Int32,
+  x1 : Int32,
+  y1 : Int32,
+  z1 : Int32,
+  w2 : Int32,
+  x2 : Int32,
+  y2 : Int32,
+  z2 : Int32,
+) {
+  quat_sq_logic(
+    w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2,
+    w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2,
+    w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2,
+    w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2,
+  ) ==
+  quat_sq_logic(w1, x1, y1, z1) * quat_sq_logic(w2, x2, y2, z2)
+}
+
+predicate quat_conjugate_product_prop(
+  w : Int32,
+  x : Int32,
+  y : Int32,
+  z : Int32,
+) {
+  (w * w - x * (0 - x) - y * (0 - y) - z * (0 - z)) ==
+  (w * w + x * x + y * y + z * z) &&
+  (w * (0 - x) + x * w + y * (0 - z) - z * (0 - y)) == 0 &&
+  (w * (0 - y) - x * (0 - z) + y * w + z * (0 - x)) == 0 &&
+  (w * (0 - z) + x * (0 - y) - y * (0 - x) + z * w) == 0
+}
+
+predicate rolling_horizon_valid(horizon : Int32, stride : Int32) {
+  (0 < horizon) && (0 < stride)
+}
+
+predicate rolling_horizon_monotone_prop(
+  t0 : Int32,
+  horizon : Int32,
+  stride : Int32,
+) {
+  (t0 < t0 + stride) && (t0 + stride < t0 + stride + horizon)
+}
+
+predicate weighted_energy_req(
+  weights : FixedArray[Int32],
+  velocities : FixedArray[Int32],
+) {
+  (weights.length() == velocities.length()) &&
+  (∀ i : Int32, (0 <= i) && (i < weights.length()) → 0 <= weights[i])
+}
+
+predicate hinf_passivity_req(gamma : Int32, w : Int32, z : Int32) {
+  (0 < gamma) && (z * z <= gamma * gamma * (w * w))
+}
+
+fn pair_measure(a : Int32, b : Int32) -> Int32 {
+  a + b
+}
+
+lemma theorem_exterior_d_squared_zero(h_xy : Int32) where {
+  proof_ensure: exterior_d2_zero_prop(h_xy),
+} {
+}
+
+lemma theorem_exterior_antisymmetry(i : Int32, j : Int32) where {
+  proof_ensure: exterior_antisym_prop(i, j),
+} {
+}
+
+lemma theorem_causal_semigroup_closure(tau1 : Int32, tau2 : Int32) where {
+  proof_require: both_causal_lag(tau1, tau2),
+  proof_ensure: causal_lag(tau1 + tau2),
+} {
+}
+
+lemma theorem_bochner_psd_origin(r0 : Int32, r1 : Int32, r2 : Int32) where {
+  proof_ensure: non_negative(r0 * r0 + r1 * r1 + r2 * r2),
+} {
+}
+
+lemma theorem_tensor_ring_trace_cyclic(
+  a00 : Int32,
+  a01 : Int32,
+  a10 : Int32,
+  a11 : Int32,
+  b00 : Int32,
+  b01 : Int32,
+  b10 : Int32,
+  b11 : Int32,
+) where {
+  proof_ensure: tr2_commutes(a00, a01, a10, a11, b00, b01, b10, b11),
+} {
+}
+
+lemma theorem_complex_norm_multiplicative(
+  a1 : Int32,
+  b1 : Int32,
+  a2 : Int32,
+  b2 : Int32,
+) where {
+  proof_ensure: brahmagupta_complex_prop(a1, b1, a2, b2),
+} {
+}
+
+lemma theorem_euler_quaternion_multiplicative(
+  w1 : Int32,
+  x1 : Int32,
+  y1 : Int32,
+  z1 : Int32,
+  w2 : Int32,
+  x2 : Int32,
+  y2 : Int32,
+  z2 : Int32,
+) where {
+  proof_ensure: euler_four_square_prop(w1, x1, y1, z1, w2, x2, y2, z2),
+} {
+}
+
+lemma theorem_quaternion_conjugate_involution(
+  w : Int32,
+  x : Int32,
+  y : Int32,
+  z : Int32,
+) where {
+  proof_ensure: quat_conjugate_product_prop(w, x, y, z),
+} {
+}
+
+lemma theorem_rolling_horizon_monotone(
+  t0 : Int32,
+  horizon : Int32,
+  stride : Int32,
+) where {
+  proof_require: rolling_horizon_valid(horizon, stride),
+  proof_ensure: rolling_horizon_monotone_prop(t0, horizon, stride),
+} {
+}

@@ -1,0 +1,79 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "chronos/chrono_geometry_edsl/geometry"
+
+import {
+  "chronos/chrono_geometry_edsl/algebra",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn exterior_derivative((ReadOnlyArray[@algebra.Dual]) -> FixedArray[@algebra.Dual], ReadOnlyArray[Double]) -> SpacetimeForm
+
+pub fn koszul_wedge_sign(Int32, Int32) -> Int32
+
+pub fn multitime_vanderpol_envelope(Double, Double, Double) -> Double
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct MultiTimeTensor2 {
+  u : Double
+  dt0 : Double
+  dt1 : Double
+  dt0_t0 : Double
+  dt0_t1 : Double
+  dt1_t0 : Double
+  dt1_t1 : Double
+}
+pub fn MultiTimeTensor2::chain_derivatives(Self, Double) -> (Double, Double, Double)
+pub fn MultiTimeTensor2::from_bivariate(Double, Double, (@algebra.Dual, @algebra.Dual) -> @algebra.Dual) -> (Self, Int32)
+pub fn MultiTimeTensor2::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SpacetimeForm {
+  coeffs : FixedArray[Double]
+}
+pub fn SpacetimeForm::basis(Int32, Double) -> Self
+pub fn SpacetimeForm::hodge_star(Self) -> Self
+pub fn SpacetimeForm::max_norm(Self) -> Double
+pub fn SpacetimeForm::to_repr(Self) -> @debug.Repr
+pub fn SpacetimeForm::wedge(Self, Self) -> Self
+pub fn SpacetimeForm::zero() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TemporalCotangentTensor {
+  time : Double
+  energy_covector : Double
+  momentum : ReadOnlyArray[Double]
+  fiber_connection : @algebra.Matrix
+}
+pub fn TemporalCotangentTensor::from_hamiltonian(Double, ReadOnlyArray[Double], ReadOnlyArray[Double], (@algebra.Dual, ReadOnlyArray[@algebra.Dual], ReadOnlyArray[@algebra.Dual]) -> @algebra.Dual) -> (Self, Array[Double], Array[Double], Double)
+pub fn TemporalCotangentTensor::pair_tangent(Self, Double, ReadOnlyArray[Double]) -> Double
+pub fn TemporalCotangentTensor::pullback(Self, Double, (@algebra.Dual) -> @algebra.Dual) -> Self
+pub fn TemporalCotangentTensor::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TimeWeightedEnergyFunctional {
+  omega0 : Double
+  damping : Double
+  weight_rate : Double
+}
+pub fn TimeWeightedEnergyFunctional::energy_at(Self, Double, Double, Double) -> Double
+pub fn TimeWeightedEnergyFunctional::multiplier_identity_residual(Self, Double, Double, Double) -> (Double, Double, Double)
+pub fn TimeWeightedEnergyFunctional::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TimeWeightedSobolevSpace {
+  t_end : Double
+  gamma : Double
+  num_panels : Int32
+}
+pub fn TimeWeightedSobolevSpace::inner_product(Self, Int32, (@algebra.Dual) -> @algebra.Dual, (@algebra.Dual) -> @algebra.Dual) -> Double
+pub fn TimeWeightedSobolevSpace::norm(Self, Int32, (@algebra.Dual) -> @algebra.Dual) -> Double
+pub fn TimeWeightedSobolevSpace::poincare_coercivity_ratio(Self, (@algebra.Dual) -> @algebra.Dual) -> Double
+pub fn TimeWeightedSobolevSpace::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

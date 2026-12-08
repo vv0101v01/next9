@@ -1,0 +1,8 @@
+.DS_Store
+_build/
+target/
+target
+.mooncakes/
+.moonagent/
+*.mbt.cov*
+moonbit_coverage_*.txt

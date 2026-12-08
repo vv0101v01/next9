@@ -1,0 +1,79 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "chronos/chrono_geometry_edsl/proper_time"
+
+import {
+  "chronos/chrono_geometry_edsl/algebra",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn forward_joint_proper_time_volterra_dual(ReadOnlyArray[@algebra.Dual], ReadOnlyArray[Double], (Double) -> Double) -> Array[@algebra.Dual]
+
+pub fn hybrid_reversible_checkpoint_adjoint(RevMemoryState, Double, Double, Double, Double, Int32, Int32) -> (RevMemoryState, (Double, Double, Double), Int32)
+
+pub fn identify_proper_time_and_kernel(ReadOnlyArray[Double], ReadOnlyArray[Double], (Double) -> Double, ReadOnlyArray[Double], Int32, damping_mu? : Double) -> JointSysIdResult raise @algebra.AlgebraError
+
+pub fn laguerre_orthonormal_basis_dual(@algebra.Dual, @algebra.Dual, Int32) -> Array[@algebra.Dual]
+
+pub fn project_symmetric_psd_cone(@algebra.Matrix, eps_floor? : Double) -> (@algebra.Matrix, Double, Double)
+
+pub fn proper_time_continuous_attention_dual(Double, Double, Int32, (@algebra.Dual) -> @algebra.Dual, (@algebra.Dual) -> @algebra.Dual, (@algebra.Dual) -> @algebra.Dual, (@algebra.Dual) -> @algebra.Dual) -> ContinuousAttentionResult
+
+pub fn proper_time_map_dual(@algebra.Dual, @algebra.Dual, @algebra.Dual) -> @algebra.Dual
+
+pub fn reversible_proper_time_inv_step(RevMemoryState, Double, Double, Double, Double) -> RevMemoryState
+
+pub fn reversible_proper_time_step(RevMemoryState, Double, Double, Double, Double) -> RevMemoryState
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct BochnerCausalParam {
+  raw_amplitudes : ReadOnlyArray[Double]
+  raw_decays : ReadOnlyArray[Double]
+  frequencies : ReadOnlyArray[Double]
+}
+pub fn BochnerCausalParam::eval_causal_psd_dual(Self, @algebra.Dual, @algebra.Dual) -> @algebra.Dual
+pub fn BochnerCausalParam::gram_matrix(Self, ReadOnlyArray[Double]) -> @algebra.Matrix
+pub fn BochnerCausalParam::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ContinuousAttentionResult {
+  context_value : Double
+  dcontext_dbeta : Double
+  covariance_identity_rhs : Double
+  partition_z : Double
+}
+pub fn ContinuousAttentionResult::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct JointSysIdResult {
+  identified_warp_alpha : Double
+  identified_kernel_weights : Array[Double]
+  initial_mse : Double
+  final_mse : Double
+  jacobian_condition_trace : Double
+}
+pub fn JointSysIdResult::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LaguerreSpectralKernel {
+  scale_raw : Double
+  coeffs : ReadOnlyArray[Double]
+}
+pub fn LaguerreSpectralKernel::eval_dual(Self, @algebra.Dual, @algebra.Dual) -> @algebra.Dual
+pub fn LaguerreSpectralKernel::parseval_l2_norm_sq(Self) -> Double
+pub fn LaguerreSpectralKernel::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RevMemoryState {
+  q : Double
+  p : Double
+  m : Double
+}
+pub fn RevMemoryState::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

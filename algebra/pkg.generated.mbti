@@ -1,0 +1,143 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "chronos/chrono_geometry_edsl/algebra"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn diff_scalar((Dual) -> Dual, Double) -> (Double, Double)
+
+pub fn gauss_legendre_5(Double, Double, (Double) -> Double) -> Double
+
+pub fn gauss_legendre_5_dual(Dual, Dual, (Dual) -> Dual) -> Dual
+
+pub fn gradient_dual((ReadOnlyArray[Dual]) -> Dual, ReadOnlyArray[Double]) -> (Double, Array[Double])
+
+pub fn[F : ScalarField] hilbert_axpy(Double, ReadOnlyArray[F], ReadOnlyArray[F]) -> Array[F]
+
+pub fn[F : ScalarField] hilbert_inner_product(ReadOnlyArray[F], ReadOnlyArray[F]) -> F
+
+pub fn[F : ScalarField] hilbert_norm_sq(ReadOnlyArray[F]) -> Double
+
+pub fn jacobian_dual((ReadOnlyArray[Dual]) -> Array[Dual], ReadOnlyArray[Double]) -> (Array[Double], Matrix)
+
+// Errors
+#non_exhaustive
+pub(all) suberror AlgebraError {
+  DimensionMismatch(expected~ : Int32, actual~ : Int32)
+  SingularMatrix(pivot_index~ : Int32, pivot_abs~ : Double)
+  NotPositiveDefinite(diagonal_index~ : Int32, value~ : Double)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Complex {
+  re : Double
+  im : Double
+}
+pub fn Complex::Complex(Double, Double) -> Self
+pub fn Complex::abs(Self) -> Double
+pub fn Complex::conj(Self) -> Self
+pub fn Complex::exp(Self) -> Self
+pub fn Complex::norm_sq(Self) -> Double
+pub fn Complex::polar(Double, Double) -> Self
+pub fn Complex::to_repr(Self) -> @debug.Repr
+pub impl ScalarField for Complex
+pub impl Add for Complex
+pub impl Div for Complex
+pub impl Mul for Complex
+pub impl Neg for Complex
+pub impl Sub for Complex
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Dual {
+  val : Double
+  tangent : Double
+}
+pub fn Dual::Dual(Double, tangent? : Double) -> Self
+pub fn Dual::constant(Double) -> Self
+pub fn Dual::cos(Self) -> Self
+pub fn Dual::exp(Self) -> Self
+pub fn Dual::ln(Self) -> Self
+pub fn Dual::sin(Self) -> Self
+pub fn Dual::softplus(Self) -> Self
+pub fn Dual::sqrt(Self) -> Self
+pub fn Dual::tanh(Self) -> Self
+pub fn Dual::to_repr(Self) -> @debug.Repr
+pub fn Dual::variable(Double) -> Self
+pub impl ScalarField for Dual
+pub impl Add for Dual
+pub impl Div for Dual
+pub impl Mul for Dual
+pub impl Neg for Dual
+pub impl Sub for Dual
+
+#derive(Eq, @debug.Debug)
+pub struct Matrix {
+  rows : Int32
+  cols : Int32
+  data : FixedArray[Double]
+}
+pub fn Matrix::cholesky(Self) -> Self raise AlgebraError
+pub fn Matrix::clone(Self) -> Self
+pub fn Matrix::cols(Self) -> Int32
+pub fn Matrix::det(Self) -> Double
+pub fn Matrix::eye(Int32) -> Self
+pub fn Matrix::frobenius_norm(Self) -> Double
+pub fn Matrix::frobenius_norm_sq(Self) -> Double
+pub fn Matrix::from_rows(ReadOnlyArray[ReadOnlyArray[Double]]) -> Self
+#alias("_[_]")
+pub fn Matrix::get(Self, (Int32, Int32)) -> Double
+pub fn Matrix::inverse(Self) -> Self raise AlgebraError
+pub fn Matrix::matvec(Self, ReadOnlyArray[Double]) -> Array[Double]
+pub fn Matrix::rows(Self) -> Int32
+pub fn Matrix::scale(Self, Double) -> Self
+#alias("_[_]=_")
+pub fn Matrix::set(Self, (Int32, Int32), Double) -> Unit
+pub fn Matrix::solve(Self, ReadOnlyArray[Double]) -> Array[Double] raise AlgebraError
+pub fn Matrix::solve_with_det(Self, ReadOnlyArray[Double]) -> (Array[Double], Double) raise AlgebraError
+pub fn Matrix::sym_eigen(Self, max_sweeps? : Int32) -> (Array[Double], Self)
+pub fn Matrix::to_repr(Self) -> @debug.Repr
+pub fn Matrix::trace(Self) -> Double
+pub fn Matrix::transpose(Self) -> Self
+pub fn Matrix::zeros(Int32, Int32) -> Self
+pub impl Add for Matrix
+pub impl Mul for Matrix
+pub impl Sub for Matrix
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Quaternion {
+  w : Double
+  x : Double
+  y : Double
+  z : Double
+}
+pub fn Quaternion::Quaternion(Double, Double, Double, Double) -> Self
+pub fn Quaternion::conj(Self) -> Self
+pub fn Quaternion::exp(Self) -> Self
+pub fn Quaternion::inv(Self) -> Self
+pub fn Quaternion::norm(Self) -> Double
+pub fn Quaternion::norm_sq(Self) -> Double
+pub fn Quaternion::normalize(Self) -> Self
+pub fn Quaternion::to_repr(Self) -> @debug.Repr
+pub impl ScalarField for Quaternion
+pub impl Add for Quaternion
+pub impl Mul for Quaternion
+pub impl Sub for Quaternion
+
+// Type aliases
+
+// Traits
+#must_implement_one(zero, one, add, sub, mul, scale, norm_sq)
+pub(open) trait ScalarField {
+  fn zero() -> Self
+  fn one() -> Self
+  fn add(Self, Self) -> Self
+  fn sub(Self, Self) -> Self
+  fn mul(Self, Self) -> Self
+  fn conj(Self) -> Self = _
+  fn scale(Self, Double) -> Self
+  fn norm_sq(Self) -> Double
+}
+pub impl ScalarField for Double

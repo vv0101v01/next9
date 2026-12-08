@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "chronos/chrono_geometry_edsl/axioms"
+
+// Values
+pub fn causal_heaviside(Int32) -> Int32
+
+pub fn checkpoint_tree_capacity(Int32, Int32) -> Int32
+
+pub fn exterior_wedge_sign(Int32, Int32) -> Int32
+
+pub fn hinf_dissipation_margin_int(Int32, Int32, Int32) -> Int32
+
+pub fn ito_stratonovich_roundtrip_int(Int32, Int32, Int32) -> Int32
+
+pub fn multitime_jet_dimension(Int32, Int32) -> Int32
+
+pub fn project_causal_cone(Int32) -> Int32
+
+pub fn verified_weighted_energy_int(FixedArray[Int32], FixedArray[Int32]) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

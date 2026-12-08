@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "chronos/chrono_geometry_edsl/tensors"
+
+import {
+  "chronos/chrono_geometry_edsl/algebra",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ComplexSpinorTensor2 {
+  c00 : @algebra.Complex
+  c01 : @algebra.Complex
+  c10 : @algebra.Complex
+  c11 : @algebra.Complex
+}
+pub fn ComplexSpinorTensor2::dagger(Self) -> Self
+pub fn ComplexSpinorTensor2::det(Self) -> @algebra.Complex
+pub fn ComplexSpinorTensor2::sl2c_boost_and_spin(Double, @algebra.Quaternion) -> Self
+pub fn ComplexSpinorTensor2::to_repr(Self) -> @debug.Repr
+pub fn ComplexSpinorTensor2::to_spacetime_vec(Self) -> Spacetime4Vec
+pub impl Mul for ComplexSpinorTensor2
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Spacetime4Vec {
+  t : Double
+  x : Double
+  y : Double
+  z : Double
+}
+pub fn Spacetime4Vec::lorentz_transform(Self, ComplexSpinorTensor2) -> Self
+pub fn Spacetime4Vec::minkowski_interval(Self) -> Double
+pub fn Spacetime4Vec::quaternion_spatial_rotate(Self, @algebra.Quaternion) -> Self
+pub fn Spacetime4Vec::to_hermitian_spinor(Self) -> ComplexSpinorTensor2
+pub fn Spacetime4Vec::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TensorCore {
+  r_left : Int32
+  mode_dim : Int32
+  r_right : Int32
+  slices : ReadOnlyArray[@algebra.Matrix]
+}
+pub fn TensorCore::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TensorRing {
+  cores : ReadOnlyArray[TensorCore]
+}
+pub fn TensorRing::apply_mode_operator(Self, Int32, @algebra.Matrix) -> Self
+pub fn TensorRing::cyclic_shift(Self) -> Self
+pub fn TensorRing::eval(Self, ReadOnlyArray[Int32]) -> Double
+pub fn TensorRing::frobenius_norm_sq_fast(Self) -> Double
+pub fn TensorRing::gauge_transform(Self, ReadOnlyArray[@algebra.Matrix]) -> Self raise @algebra.AlgebraError
+pub fn TensorRing::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

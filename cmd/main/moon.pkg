@@ -1,0 +1,5 @@
+import {
+  "chronos/chrono_geometry_edsl" @edsl,
+}
+
+pkgtype(kind: "executable")

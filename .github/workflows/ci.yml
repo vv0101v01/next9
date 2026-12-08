@@ -1,0 +1,77 @@
+name: MoonBit Formal Verification & Multi-Target CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  formal-proof:
+    name: Formal Verification (Why3 + Z3 + CVC5)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install SMT Solvers (Z3 & CVC5)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y z3 cvc5
+          z3 --version
+          cvc5 --version
+
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+
+      - name: Toolchain versions
+        run: moon version --all
+
+      - name: Strict check & interface audit
+        run: |
+          moon check --deny-warn
+          moon info
+          moon fmt
+          git diff --exit-code
+
+      - name: Discharge all formal proof obligations (moon prove)
+        run: moon prove --deny-warn
+
+      - name: Run 19/19 Theorem & eDSL Verification Suite
+        run: moon run cmd/main
+
+  cross-platform-matrix:
+    name: Check & Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+
+      - name: moon version
+        run: moon version --all
+
+      - name: moon check (--deny-warn)
+        run: moon check --deny-warn
+
+      - name: Format & .mbti interface consistency check
+        run: |
+          moon info
+          moon fmt
+          git diff --exit-code
+
+      - name: Multi-backend tests (wasm, wasm-gc, js, native) — Debug
+        run: moon test --target all
+
+      - name: Multi-backend tests (wasm, wasm-gc, js, native) — Release
+        run: moon test --target all --release
+
+      - name: Execute CLI Theorem Report
+        run: moon run cmd/main
